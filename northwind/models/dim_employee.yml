@@ -16,7 +16,7 @@ models:
           - unique
       - name: employeenamelastfirst
         description: Name (last, first).
-      - name: employeenamefirstlast
+      - name: employeenamefirstlast 
         description: Name (first last).
       - name: employeetitle
         description: Title.

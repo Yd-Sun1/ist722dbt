@@ -30,6 +30,7 @@ stg_order_details as (
 stg_shippers as (
     select * from {{ source('northwind', 'Shippers') }}
 )
+
 select
     o.orderid,
     o.employeekey,
