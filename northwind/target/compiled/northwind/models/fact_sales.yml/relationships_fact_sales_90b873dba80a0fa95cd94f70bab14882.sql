@@ -1,0 +1,25 @@
+
+    
+    
+
+with child as (
+    select productkey as from_field
+    from analytics.dbt_ysun217_m2_northwind.fact_sales
+    where productkey is not null
+),
+
+parent as (
+    select productkey as to_field
+    from analytics.dbt_ysun217_m2_northwind.dim_product
+)
+
+select
+    from_field
+
+from child
+left join parent
+    on child.from_field = parent.to_field
+
+where parent.to_field is null
+
+
