@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: dim_employee
+    description: Employees. Yida Sun (ysun217).
+    columns:
+      - name: employeekey
+        description: Employee key.
+        tests:
+          - not_null
+          - unique
+      - name: employeeid
+        description: Employee ID.
+        tests:
+          - not_null
+          - unique
+      - name: employeenamelastfirst
+        description: Name (last, first).
+      - name: employeenamefirstlast
+        description: Name (first last).
+      - name: employeetitle
+        description: Title.
+      - name: supervisornamelastfirst
+        description: Supervisor (last, first).
+      - name: supervisornamefirstlast
+        description: Supervisor (first last).

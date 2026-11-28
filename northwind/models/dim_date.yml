@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: dim_date
+    description: Dates. Yida Sun (ysun217).
+    columns:
+      - name: datekey
+        description: Date key.
+        tests:
+          - not_null
+          - unique
+      - name: date
+        description: Date.
+        tests:
+          - not_null
+          - unique
+      - name: year
+        description: Year.
+      - name: month
+        description: Month.
+      - name: quarter
+        description: Quarter.
+      - name: day
+        description: Day of month.
+      - name: dayofweek
+        description: Day of week.
+      - name: weekofyear
+        description: Week of year.
+      - name: dayofyear
+        description: Day of year.
+      - name: quartername
+        description: Quarter name.
+      - name: monthname
+        description: Month name.
+      - name: dayname
+        description: Day name.
+      - name: weekday
+        description: Weekday.

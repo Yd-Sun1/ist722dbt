@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: dim_customer
+    description: Customers. Yida Sun (ysun217).
+    columns:
+      - name: customerkey
+        description: Customer key.
+        tests:
+          - not_null
+          - unique
+      - name: customerid
+        description: Customer ID.
+        tests:
+          - not_null
+          - unique
+      - name: companyname
+        description: Company name.
+      - name: contactname
+        description: Contact name.
+      - name: contacttitle
+        description: Contact title.
+      - name: customeraddress
+        description: Address.
+      - name: customercity
+        description: City.
+      - name: customerregion
+        description: Region.
+      - name: customerpostalcode
+        description: Postal code.
+      - name: customercountry
+        description: Country.
+      - name: customerphone
+        description: Phone.
+      - name: customerfax
+        description: Fax.
