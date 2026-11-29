@@ -1,0 +1,32 @@
+// Add each definition separately with Modeling > New measure.
+// Store the measures in 'Fact Reviews'. Do not paste the whole file as one measure.
+
+Review Count =
+    SUM('Fact Reviews'[review_count])
+
+Average Review Score =
+    AVERAGE('Fact Reviews'[review_score])
+
+Positive Reviews =
+    CALCULATE(
+        [Review Count],
+        'Fact Reviews'[positive_review_flag] = TRUE()
+    )
+
+Positive Review Rate =
+    DIVIDE([Positive Reviews], [Review Count])
+
+Reviewed Orders =
+    DISTINCTCOUNT('Fact Reviews'[order_id])
+
+Commented Reviews =
+    CALCULATE(
+        [Review Count],
+        'Fact Reviews'[has_comment_flag] = TRUE()
+    )
+
+Comment Rate =
+    DIVIDE([Commented Reviews], [Review Count])
+
+Average Days to Answer =
+    AVERAGE('Fact Reviews'[days_to_answer])

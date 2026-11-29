@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: stg_order_reviews
+    description: >-
+      One source review record per review_id and order_id pair. No rows are
+      removed: the supplied source has no duplicate pairs. A review identifier
+      can occur on different orders, and an order can have several reviews.
+    data_tests:
+      - unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [review_id, order_id]
+    columns:
+      - name: review_id
+        data_tests: [not_null]
+      - name: order_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_orders')
+                field: order_id
+      - name: review_score
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4, 5]
+                quote: false
+      - name: review_creation_at
+        description: Source survey creation timestamp, not the customer's submission time.
+        data_tests: [not_null]
+      - name: review_answered_at
+        description: Source timestamp when the customer answered the survey.
+        data_tests: [not_null]

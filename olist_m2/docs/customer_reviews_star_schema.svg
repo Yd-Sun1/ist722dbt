@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="690" viewBox="0 0 1500 690">
+<style>text{font-family:'Times New Roman',serif;fill:#000}.title{font-size:29px;font-weight:bold}.field{font-size:26px}.label{font-size:25px}.small{font-size:25px}</style>
+<rect width="1500" height="690" fill="white"/>
+<g fill="none" stroke="#666" stroke-width="2.5">
+<path d="M380 150 H440 V210 H490"/><path d="M380 492 H440 V387 H490"/>
+<path d="M1010 260 H1070 V150 H1120"/><path d="M1010 437 H1070 V492 H1120"/>
+</g>
+<text x="397" y="139" class="label">1</text><text x="462" y="199" class="label">*</text>
+<text x="397" y="480" class="label">1</text><text x="462" y="377" class="label">*</text>
+<text x="1088" y="139" class="label">1</text><text x="1022" y="249" class="label">*</text>
+<text x="1088" y="480" class="label">1</text><text x="1022" y="426" class="label">*</text>
+<rect x="10" y="30" width="370" height="238" fill="white" stroke="#666" stroke-width="2"/>
+  <rect x="10" y="30" width="370" height="48" fill="#f1f1f1" stroke="#666" stroke-width="2"/>
+  <text x="26" y="63" class="title">dim_date</text>
+  <text x="26" y="114" class="field">PK date_key</text><text x="26" y="151" class="field">full_date, year_month</text><text x="26" y="188" class="field">Roles: creation, answer,</text><text x="26" y="225" class="field">purchase</text>
+<rect x="10" y="395" width="370" height="190" fill="white" stroke="#666" stroke-width="2"/>
+  <rect x="10" y="395" width="370" height="48" fill="#f1f1f1" stroke="#666" stroke-width="2"/>
+  <text x="26" y="428" class="title">dim_customer</text>
+  <text x="26" y="479" class="field">PK customer_key</text><text x="26" y="516" class="field">customer_unique_id</text><text x="26" y="553" class="field">Latest customer attributes</text>
+<rect x="1120" y="30" width="370" height="238" fill="white" stroke="#666" stroke-width="2"/>
+  <rect x="1120" y="30" width="370" height="48" fill="#f1f1f1" stroke="#666" stroke-width="2"/>
+  <text x="1136" y="63" class="title">dim_geography</text>
+  <text x="1136" y="114" class="field">PK geography_key</text><text x="1136" y="151" class="field">zip_code_prefix</text><text x="1136" y="188" class="field">city, state, region</text><text x="1136" y="225" class="field">Order customer location</text>
+<rect x="1120" y="395" width="370" height="190" fill="white" stroke="#666" stroke-width="2"/>
+  <rect x="1120" y="395" width="370" height="48" fill="#f1f1f1" stroke="#666" stroke-width="2"/>
+  <text x="1136" y="428" class="title">dim_order_status</text>
+  <text x="1136" y="479" class="field">PK order_status_key</text><text x="1136" y="516" class="field">order_status_code</text><text x="1136" y="553" class="field">is_delivered</text>
+<rect x="490" y="100" width="520" height="475" fill="white" stroke="#666" stroke-width="2"/>
+  <rect x="490" y="100" width="520" height="48" fill="#f1f1f1" stroke="#666" stroke-width="2"/>
+  <text x="506" y="133" class="title">fact_reviews</text>
+  <text x="506" y="184" class="field">PK review_id + order_id</text><text x="506" y="221" class="field">FK review_creation_date_key</text><text x="506" y="258" class="field">FK review_answer_date_key</text><text x="506" y="295" class="field">FK purchase_date_key</text><text x="506" y="332" class="field">FK customer_key</text><text x="506" y="369" class="field">FK customer_geography_key</text><text x="506" y="406" class="field">FK order_status_key</text><text x="506" y="443" class="field">review_score, review_count</text><text x="506" y="480" class="field">positive_review_flag</text><text x="506" y="517" class="field">has_comment_flag, days_to_answer</text>
+<text x="750" y="641" text-anchor="middle" class="small">One row per review_id and order_id pair</text>
+<text x="750" y="678" text-anchor="middle" class="small">Four shared dimensions with three roles for dim_date</text>
+</svg>

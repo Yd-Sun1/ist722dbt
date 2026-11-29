@@ -1,0 +1,85 @@
+version: 2
+
+models:
+  - name: fact_reviews
+    description: >-
+      Customer Reviews transaction fact. One row per source review_id and order_id
+      pair, including all source order statuses. Customer geography is the
+      address on that order. No product or seller is assigned to an order review.
+    data_tests:
+      - unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [review_id, order_id]
+    columns:
+      - name: review_id
+        description: Source review identifier. Degenerate dimension and part of the composite primary key.
+        data_type: varchar(32)
+        data_tests: [not_null]
+      - name: order_id
+        description: Reviewed order. Degenerate dimension and part of the composite primary key.
+        data_type: varchar(32)
+        data_tests: [not_null]
+      - name: review_creation_date_key
+        description: Date the review survey was created or sent; -1 if unknown.
+        data_type: int
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: "ref('dim_date')", field: date_key}
+      - name: review_answer_date_key
+        description: Customer answer date. Default date role for review submission trends; -1 if unknown.
+        data_type: int
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: "ref('dim_date')", field: date_key}
+      - name: purchase_date_key
+        description: Purchase date of the reviewed order; -1 if unknown.
+        data_type: int
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: "ref('dim_date')", field: date_key}
+      - name: customer_key
+        description: Shared customer dimension matched through the order customer's customer_unique_id.
+        data_type: varchar(32)
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: "ref('dim_customer')", field: customer_key}
+      - name: customer_geography_key
+        description: Shared geography dimension for the customer address on the reviewed order.
+        data_type: varchar(32)
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: "ref('dim_geography')", field: geography_key}
+      - name: order_status_key
+        description: Shared status dimension for the order status in the source snapshot.
+        data_type: varchar(32)
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: "ref('dim_order_status')", field: order_status_key}
+      - name: review_score
+        description: Rating from 1 to 5. Use an average for analysis, not a sum of scores.
+        data_type: int
+        data_tests: [not_null]
+      - name: review_count
+        description: Constant 1. Its sum counts order-review records, not distinct review identifiers.
+        data_type: int
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments: {values: [1], quote: false}
+      - name: positive_review_flag
+        description: True for scores of 4 or 5; the project's definition of a positive rating.
+        data_type: boolean
+        data_tests: [not_null]
+      - name: has_comment_flag
+        description: True when review_comment_message contains text. A title alone is not a message.
+        data_type: boolean
+        data_tests: [not_null]
+      - name: days_to_answer
+        description: Calendar days from survey creation date to answer date; null if either date is unavailable.
+        data_type: int
