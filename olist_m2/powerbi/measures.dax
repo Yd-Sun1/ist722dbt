@@ -8,9 +8,12 @@ Average Review Score =
     AVERAGE('Fact Reviews'[review_score])
 
 Positive Reviews =
-    CALCULATE(
-        [Review Count],
-        'Fact Reviews'[positive_review_flag] = TRUE()
+    COALESCE(
+        CALCULATE(
+            [Review Count],
+            'Fact Reviews'[positive_review_flag] = TRUE()
+        ),
+        0
     )
 
 Positive Review Rate =
@@ -20,9 +23,12 @@ Reviewed Orders =
     DISTINCTCOUNT('Fact Reviews'[order_id])
 
 Commented Reviews =
-    CALCULATE(
-        [Review Count],
-        'Fact Reviews'[has_comment_flag] = TRUE()
+    COALESCE(
+        CALCULATE(
+            [Review Count],
+            'Fact Reviews'[has_comment_flag] = TRUE()
+        ),
+        0
     )
 
 Comment Rate =

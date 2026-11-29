@@ -2,7 +2,7 @@ version: 2
 
 sources:
   - name: olist
-    description: "Raw Olist CSVs loaded as-is (all VARCHAR). Snowflake: OLIST_M2.RAW. Local DuckDB: olist_m2.raw."
+    description: "Raw Olist CSVs loaded as VARCHAR columns in Snowflake OLIST_M2.RAW."
     # Override with vars raw_database / raw_schema (dbt_project.yml) to point somewhere else.
     database: "{{ var('raw_database') }}"
     schema: "{{ var('raw_schema') }}"

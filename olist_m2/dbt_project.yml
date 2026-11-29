@@ -12,8 +12,8 @@ clean-targets: ["target", "dbt_packages"]
 
 vars:
   # Raw source location in Snowflake. Override these variables if the source moves.
-  raw_database: olist_m2
-  raw_schema: raw
+  raw_database: OLIST_M2
+  raw_schema: RAW
   # Calendar start date and coordinate bounds used by dim_geography.
   date_start: '2016-01-01'
   brazil_lat_min: -34.0
@@ -32,3 +32,4 @@ models:
 seeds:
   olist_m2:
     +schema: olist
+
